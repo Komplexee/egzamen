@@ -1,0 +1,55 @@
+GET http://127.0.0.1:8000/api/tasks/
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/tasks/?ordering=-created_at
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/tasks/?ordering=-id
+Accept: application/json
+
+
+
+###
+POST http://127.0.0.1:8000/api/tasks/
+Content-Type: application/json
+
+{
+  "title": "Сдать экзамен по Django",
+  "description": "Реализовать CRUD API для задач",
+  "status": "in_progress",
+  "priority": "high",
+  "due_date": "2023-12-20"
+}
+
+
+
+###
+GET http://127.0.0.1:8000/api/tasks/5/
+Accept: application/json
+
+
+###
+PUT http://127.0.0.1:8000/api/tasks/5/
+Content-Type: application/json
+
+{
+  "title": "Сдать экзамен по Django123",
+  "description": "Реализовать CRUD API для задач123",
+  "status": "completed",
+  "priority": "low",
+  "due_date": "2023-12-20"
+}
+
+###
+PATCH http://127.0.0.1:8000/api/tasks/5/
+Content-Type: application/json
+
+{
+    "completed": false
+}
+
+###
+DELETE http://127.0.0.1:8000/api/tasks/5/
+Accept: application/json
